@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سند — منصة خدمات مجتمعية متاحة للجميع</title>
+  <meta name="description" content="سند: مترجم لغة إشارة بالكاميرا، دليل فرز وإعادة تدوير، فاحص روابط ورسائل النصب، ومساعد مواعيد الدواء. واجهة متاحة للجميع وتعمل على كل الأجهزة.">
+  <meta name="theme-color" content="#0a58ca">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* تطبيق تفضيلات المستخدم قبل الرسم لتجنب الوميض */
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('sanad:prefs') || '{}');
+        var r = document.documentElement;
+        var t = p.theme || 'auto';
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        r.setAttribute('data-theme', t);
+        if (p.scale) r.style.setProperty('--fs', p.scale);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- أيقونات SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1V3.5a1.5 1.5 0 0 1 3 0V10m0 0V5a1.5 1.5 0 0 1 3 0v8m0-4a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L3 14.5a1.5 1.5 0 0 1 2.4-1.8L8 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5l-3 6M12 14.5l3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#/home" aria-label="سند — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">س</span>
+      <span class="brand-text"><strong>سند</strong><small>خدمات للجميع</small></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="التنقل الرئيسي">
+      <a href="#/home" data-nav="home">الرئيسية</a>
+      <a href="#/sign" data-nav="sign">مترجم الإشارة</a>
+      <a href="#/waste" data-nav="waste">دليل الفرز</a>
+      <a href="#/scam" data-nav="scam">فاحص النصب</a>
+      <a href="#/meds" data-nav="meds">مواعيد الدواء</a>
+    </nav>
+
+    <button type="button" class="btn btn-outline theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="تفعيل الوضع الداكن">
+      <svg class="ic ic-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+      <svg class="ic ic-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+    </button>
+
+    <button type="button" class="btn btn-outline" id="open-settings" aria-haspopup="dialog">
+      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-access"/></svg>
+      <span>إعدادات الوصول</span>
+    </button>
+  </div>
+</header>
+
+<!-- تنبيهات عامة (تظهر في أي صفحة) -->
+<div id="global-alerts" class="global-alerts" aria-label="تنبيهات الأدوية"></div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main" tabindex="-1">
+  <noscript><div class="wrap"><p class="card">يحتاج هذا الموقع إلى تفعيل JavaScript ليعمل.</p></div></noscript>
+
+  <!-- ===================== الرئيسية ===================== -->
+  <section class="view" data-route="home" aria-labelledby="h-home">
+    <div class="wrap">
+      <div class="hero">
+        <p class="eyebrow">منصة مجتمعية مجانية</p>
+        <h1 id="h-home" tabindex="-1">تقنية بسيطة.. <span class="grad">تخدم الجميع</span></h1>
+        <p class="lead">أربع أدوات صغيرة تحل مشكلات حقيقية: التواصل مع الصم، الحفاظ على البيئة، الحماية من النصب الإلكتروني، والالتزام بمواعيد الدواء. كلها تعمل داخل متصفحك وبياناتك تبقى على جهازك.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#/scam">افحص رابطًا مشبوهًا الآن</a>
+          <a class="btn btn-outline btn-lg" href="#/sign">جرّب مترجم الإشارة</a>
+        </div>
+      </div>
+
+      <h2 class="sr-only">الأدوات</h2>
+      <div class="grid g-4 tools">
+        <a class="tool card" href="#/sign">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-hand"/></svg></span>
+          <h3>مترجم الإشارة بالكاميرا</h3>
+          <p>الكاميرا تتعرف على حركات اليد وتحوّلها إلى جملة مكتوبة ومنطوقة، لتسهيل التواصل مع الصم وضعاف السمع.</p>
+          <span class="go">ابدأ الآن ←</span>
+        </a>
+        <a class="tool card" href="#/waste">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-bin"/></svg></span>
+          <h3>دليل الفرز وإعادة التدوير</h3>
+          <p>ابحث عن أي مخلّف لتعرف أين يُرمى، وكيف تجهّزه، وكيف تعيد استخدامه بدل رميه.</p>
+          <span class="go">ابدأ الآن ←</span>
+        </a>
+        <a class="tool card" href="#/scam">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <h3>فاحص الروابط والرسائل</h3>
+          <p>الصق رابطًا أو رسالة مريبة وسنكشف لك علامات النصب والتصيّد بشرح بسيط وواضح.</p>
+          <span class="go">ابدأ الآن ←</span>
+        </a>
+        <a class="tool card" href="#/meds">
+          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-pill"/></svg></span>
+          <h3>مساعد مواعيد الدواء</h3>
+          <p>واجهة كبيرة وبسيطة تذكّرك بأدويتك بالصوت والإشعارات وتتابع التزامك الأسبوعي.</p>
+          <span class="go">ابدأ الآن ←</span>
+        </a>
+      </div>
+
+      <div class="story" data-story="home"></div>
+
+      <div class="principles">
+        <h2>لماذا سند؟</h2>
+        <div class="grid g-3">
+          <div class="card"><h3>🔒 خصوصية أولًا</h3><p>لا حسابات ولا خوادم. بياناتك وصورة الكاميرا تُعالَج على جهازك فقط.</p></div>
+          <div class="card"><h3>♿ متاح للجميع</h3><p>تباين عالٍ، تكبير للخط، تنقّل كامل بالكيبورد، وتوافق مع قارئات الشاشة.</p></div>
+          <div class="card"><h3>📱 على كل الأجهزة</h3><p>تصميم متجاوب يعمل بسلاسة على الموبايل والتابلت والكمبيوتر.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== مترجم الإشارة ===================== -->
+  <section class="view" data-route="sign" aria-labelledby="h-sign" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">تواصل بلا حواجز</p>
+        <h1 id="h-sign" tabindex="-1">مترجم الإشارة بالكاميرا</h1>
+        <p class="lead">وجّه الكاميرا نحو يدك وأظهر إحدى الإشارات. ثَبِّت الإشارة لحظة وستتحول إلى كلمة تُضاف للجملة، ويمكنك نطقها بصوت عالٍ.</p>
+      </header>
+
+      <div class="story" data-story="sign"></div>
+
+      <div class="note" role="note">
+        <strong>نسخة تجريبية:</strong> يتعرف النموذج حاليًا على قاموس أساسي من 8 إشارات للتجربة، وليس على لغة الإشارة العربية كاملة. القاموس قابل للتوسّع. الفيديو يُعالج داخل متصفحك ولا يُرسل لأي مكان.
+      </div>
+
+      <div class="split">
+        <div class="card cam-card">
+          <div class="cam" id="cam">
+            <video id="video" playsinline muted aria-label="بث الكاميرا"></video>
+            <canvas id="overlay" aria-hidden="true"></canvas>
+            <div class="cam-ph" id="cam-ph">
+              <span class="cam-ph-ic" aria-hidden="true">📷</span>
+              <p>الكاميرا متوقفة</p>
+            </div>
+          </div>
+          <p class="status" id="cam-status" role="status">اضغط «تشغيل الكاميرا» للبدء.</p>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="cam-toggle">تشغيل الكاميرا</button>
+          </div>
+          <ul class="tips">
+            <li>اجلس في مكان مضاء وضع يدك على بُعد نحو نصف متر.</li>
+            <li>استخدم يدًا واحدة وأبقِ كفّك مواجهًا للكاميرا.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="h3">الإشارة الحالية</h2>
+          <div class="detected" aria-hidden="true">
+            <div class="detected-emoji" id="d-emoji">🖐️</div>
+            <div class="detected-word" id="d-word">ضع يدك أمام الكاميرا</div>
+            <div class="hold"><div class="hold-fill" id="d-fill"></div></div>
+          </div>
+
+          <h2 class="h3" id="sentence-label">الجملة</h2>
+          <div class="sentence" id="sentence" role="textbox" aria-readonly="true" aria-labelledby="sentence-label" aria-live="polite" tabindex="0" data-placeholder="ستظهر الكلمات هنا…"></div>
+          <div class="row wrap-row">
+            <button type="button" class="btn btn-primary" id="s-speak">🔊 انطق الجملة</button>
+            <button type="button" class="btn" id="s-back">⌫ احذف آخر كلمة</button>
+            <button type="button" class="btn" id="s-copy">📋 نسخ</button>
+            <button type="button" class="btn btn-outline" id="s-clear">مسح</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">قاموس الإشارات</h2>
+      <p class="muted">يمكنك أيضًا الضغط على أي بطاقة لإضافة الكلمة يدويًا، حتى بدون كاميرا.</p>
+      <div class="grid g-dict" id="dict"></div>
+    </div>
+  </section>
+
+  <!-- ===================== دليل الفرز ===================== -->
+  <section class="view" data-route="waste" aria-labelledby="h-waste" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">بيئة أنظف</p>
+        <h1 id="h-waste" tabindex="-1">دليل الفرز وإعادة التدوير</h1>
+        <p class="lead">اكتب اسم المخلّف أو اختر فئة، وسنخبرك أين تضعه، وكيف تجهّزه، وما الذي يمكنك صنعه به بدل رميه.</p>
+      </header>
+
+      <div class="story" data-story="waste"></div>
+
+      <div class="card">
+        <div class="field">
+          <label for="w-q">ابحث عن مخلّف</label>
+          <input id="w-q" type="search" inputmode="search" autocomplete="off" placeholder="مثال: بطارية، زجاجة، ملابس…">
+        </div>
+        <div class="chips" role="group" aria-label="تصفية حسب الفئة" id="w-chips"></div>
+        <p class="muted small">ألوان وأسماء الحاويات إرشادية وتختلف من منطقة لأخرى؛ تأكد من نظام الجمع في حيّك.</p>
+      </div>
+
+      <p class="count" id="w-count" aria-live="polite"></p>
+      <div class="grid g-waste" id="w-grid"></div>
+
+      <div class="card quiz" id="quiz">
+        <h2 class="h3">🎯 تحدّي الفرز</h2>
+        <p id="q-item" class="quiz-item"></p>
+        <div class="grid g-quiz" id="q-opts" role="group" aria-label="اختر الحاوية الصحيحة"></div>
+        <p id="q-feedback" class="quiz-fb" role="status" aria-live="polite"></p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="q-next">سؤال جديد</button>
+          <span class="muted" id="q-score">النتيجة: 0 / 0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== فاحص النصب ===================== -->
+  <section class="view" data-route="scam" aria-labelledby="h-scam" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">حماية من الاحتيال</p>
+        <h1 id="h-scam" tabindex="-1">فاحص الروابط والرسائل المشبوهة</h1>
+        <p class="lead">الصق الرسالة أو الرابط كما وصلك. نحلّله على جهازك فقط ولا نفتح الرابط ولا نرسل أي شيء لأي خادم.</p>
+      </header>
+
+      <div class="story" data-story="scam"></div>
+
+      <div class="split split-even">
+        <form class="card" id="scam-form" novalidate>
+          <div class="field">
+            <label for="scam-text">نص الرسالة أو الرابط</label>
+            <textarea id="scam-text" rows="7" placeholder="الصق هنا…" aria-describedby="scam-hint scam-err"></textarea>
+            <p class="hint" id="scam-hint">يمكنك لصق رسالة كاملة تحتوي رابطًا أو أكثر.</p>
+            <p class="error" id="scam-err" role="alert"></p>
+          </div>
+          <div class="row wrap-row">
+            <button type="submit" class="btn btn-primary btn-lg">🔍 افحص الآن</button>
+            <button type="button" class="btn btn-outline" id="scam-clear">مسح</button>
+          </div>
+          <div class="examples">
+            <p class="small muted">جرّب مثالًا:</p>
+            <div class="row wrap-row">
+              <button type="button" class="btn btn-sm" data-ex="0">رسالة بنك</button>
+              <button type="button" class="btn btn-sm" data-ex="1">جائزة وهمية</button>
+              <button type="button" class="btn btn-sm" data-ex="2">شحنة معلّقة</button>
+              <button type="button" class="btn btn-sm" data-ex="3">رسالة عادية</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="card result" id="scam-result" aria-live="polite">
+          <div class="empty">
+            <div class="empty-ic" aria-hidden="true">🛡️</div>
+            <p>ستظهر نتيجة الفحص هنا.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">أشهر أساليب النصب وكيف تتجنبها</h2>
+      <div class="acc">
+        <details><summary>رسائل «حسابك سيتم إيقافه»</summary><p>تنتحل صفة بنك أو شركة اتصالات وتطلب منك الدخول لرابط وتحديث بياناتك. الجهات الرسمية لا تطلب منك كلمة المرور أو كود التحقق أبدًا. افتح تطبيق الجهة بنفسك بدل الضغط على الرابط.</p></details>
+        <details><summary>الجوائز والسحوبات الوهمية</summary><p>«مبروك ربحت!» ثم يُطلب منك دفع رسوم أو إدخال بيانات بطاقتك. لا توجد جائزة حقيقية تتطلب منك الدفع مقدمًا.</p></details>
+        <details><summary>شحنات وطرود معلّقة</summary><p>رسالة عن طرد عالق برسوم صغيرة. الهدف سرقة بيانات بطاقتك. تأكد من شركة الشحن عبر موقعها الرسمي أو رقم خدمة العملاء المعروف.</p></details>
+        <details><summary>كود التحقق (OTP)</summary><p>أي شخص يطلب منك كودًا وصلك برسالة هو يحاول دخول حسابك. لا تشاركه حتى مع من يدّعي أنه موظف دعم.</p></details>
+        <details><summary>فرص عمل واستثمار «مضمون الربح»</summary><p>الأرباح المضمونة والسريعة علامة تحذير. ابتعد عن أي جهة تطلب تحويل مبالغ أو شراء بطاقات شحن.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== مواعيد الدواء ===================== -->
+  <section class="view" data-route="meds" aria-labelledby="h-meds" hidden>
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">رعاية يومية</p>
+        <h1 id="h-meds" tabindex="-1">مساعد مواعيد الدواء</h1>
+        <p class="lead">أضف أدويتك ومواعيدها وسنذكّرك بصوت واضح وإشعار. الواجهة مصمّمة لتكون كبيرة وسهلة لكبار السن.</p>
+      </header>
+
+      <div class="story" data-story="meds"></div>
+
+      <div class="card next-card" id="next-card" aria-live="off"></div>
+
+      <div class="split">
+        <div>
+          <div class="card">
+            <div class="head-row">
+              <h2 class="h3">جرعات اليوم</h2>
+              <span class="muted" id="today-date"></span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress" role="progressbar" aria-labelledby="prog-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><div class="progress-fill" id="prog-fill"></div></div>
+              <p id="prog-label" class="small"></p>
+            </div>
+            <ul class="doses" id="doses"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="h3">التزامك خلال آخر 7 أيام</h2>
+            <div class="bars" id="bars" role="img" aria-label="رسم بياني لنسبة الالتزام"></div>
+            <p class="small muted" id="bars-note"></p>
+          </div>
+        </div>
+
+        <div>
+          <form class="card" id="med-form" novalidate>
+            <h2 class="h3" id="form-title">إضافة دواء</h2>
+            <div class="field">
+              <label for="m-name">اسم الدواء</label>
+              <input id="m-name" type="text" autocomplete="off" required aria-describedby="m-err" placeholder="مثال: ميتفورمين">
+            </div>
+            <div class="field two">
+              <div>
+                <label for="m-dose">الجرعة</label>
+                <input id="m-dose" type="text" autocomplete="off" placeholder="مثال: قرص واحد">
+              </div>
+              <div>
+                <label for="m-kind">الشكل</label>
+                <select id="m-kind">
+                  <option value="💊">💊 أقراص / كبسولات</option>
+                  <option value="🧴">🧴 شراب</option>
+                  <option value="💉">💉 حقن</option>
+                  <option value="💧">💧 قطرة</option>
+                  <option value="🧪">🧪 كريم / مرهم</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-time">مواعيد التناول</label>
+              <div class="time-row">
+                <input id="m-time" type="time" aria-describedby="m-time-hint">
+                <button type="button" class="btn" id="m-add-time">+ أضف الموعد</button>
+              </div>
+              <p class="hint" id="m-time-hint">اختر الوقت ثم اضغط «أضف الموعد». يمكنك إضافة أكثر من موعد.</p>
+              <ul class="chips-list" id="m-times" aria-label="المواعيد المضافة"></ul>
+            </div>
+            <div class="field two">
+              <div>
+                <label for="m-food">مع الأكل؟</label>
+                <select id="m-food">
+                  <option value="any">في أي وقت</option>
+                  <option value="before">قبل الأكل</option>
+                  <option value="with">مع الأكل</option>
+                  <option value="after">بعد الأكل</option>
+                </select>
+              </div>
+              <div>
+                <label for="m-notes">ملاحظات</label>
+                <input id="m-notes" type="text" autocomplete="off" placeholder="اختياري">
+              </div>
+            </div>
+            <p class="error" id="m-err" role="alert"></p>
+            <div class="row wrap-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="m-submit">حفظ الدواء</button>
+              <button type="button" class="btn btn-outline" id="m-cancel" hidden>إلغاء التعديل</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h2 class="h3">التنبيهات</h2>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="t-voice"><span>نطق التنبيه بصوت عالٍ</span></label>
+              <label class="switch"><input type="checkbox" id="t-sound"><span>صوت تنبيه</span></label>
+            </div>
+            <div class="row wrap-row">
+              <button type="button" class="btn" id="n-perm">🔔 تفعيل إشعارات المتصفح</button>
+              <button type="button" class="btn btn-outline" id="n-test">جرّب التنبيه الآن</button>
+            </div>
+            <p class="small muted" id="n-status"></p>
+            <p class="small muted">ملاحظة: التذكير يعمل طالما الصفحة مفتوحة في المتصفح (حتى لو كانت في الخلفية).</p>
+          </div>
+
+          <div class="card">
+            <h2 class="h3">أدويتي</h2>
+            <ul class="med-list" id="med-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" role="note"><strong>تنبيه طبي:</strong> هذه الأداة للتذكير فقط وليست بديلًا عن استشارة الطبيب أو الصيدلي.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>سند — مشروع واجهة أمامية (HTML / CSS / JS) بدون خوادم. بياناتك محفوظة على جهازك فقط.</p>
+  </div>
+</footer>
+
+<!-- شريط تنقل الموبايل -->
+<nav class="nav-bottom" aria-label="التنقل السريع">
+  <a href="#/home" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a>
+  <a href="#/sign" data-nav="sign"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span>الإشارة</span></a>
+  <a href="#/waste" data-nav="waste"><svg class="ic" aria-hidden="true"><use href="#i-bin"/></svg><span>الفرز</span></a>
+  <a href="#/scam" data-nav="scam"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>النصب</span></a>
+  <a href="#/meds" data-nav="meds"><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg><span>الدواء</span></a>
+</nav>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- لوحة إعدادات الوصول -->
+<dialog id="settings" aria-labelledby="set-title">
+  <div class="dlg-body">
+    <div class="head-row">
+      <h2 id="set-title" class="h3">إعدادات الوصول</h2>
+      <button type="button" class="btn btn-sm" id="close-settings" aria-label="إغلاق الإعدادات">✕ إغلاق</button>
+    </div>
+
+    <fieldset>
+      <legend>المظهر</legend>
+      <div class="radio-row">
+        <label class="radio"><input type="radio" name="theme" value="auto"><span>تلقائي</span></label>
+        <label class="radio"><input type="radio" name="theme" value="light"><span>فاتح</span></label>
+        <label class="radio"><input type="radio" name="theme" value="dark"><span>داكن</span></label>
+        <label class="radio"><input type="radio" name="theme" value="contrast"><span>تباين عالٍ</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>حجم الخط: <span id="scale-val">100%</span></legend>
+      <div class="row wrap-row">
+        <button type="button" class="btn" id="f-dec" aria-label="تصغير الخط">أ−</button>
+        <button type="button" class="btn" id="f-reset">الافتراضي</button>
+        <button type="button" class="btn" id="f-inc" aria-label="تكبير الخط">أ+</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>الحركة</legend>
+      <label class="switch"><input type="checkbox" id="t-motion"><span>تقليل الحركة والانتقالات</span></label>
+    </fieldset>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
