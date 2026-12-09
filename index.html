@@ -4,8 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>سند — منصة خدمات مجتمعية متاحة للجميع</title>
-  <meta name="description" content="سند: مترجم لغة إشارة بالكاميرا، دليل فرز وإعادة تدوير، فاحص روابط ورسائل النصب، ومساعد مواعيد الدواء. واجهة متاحة للجميع وتعمل على كل الأجهزة.">
+  <meta name="description" content="سند: مترجم لغة إشارة بالكاميرا، دليل فرز وإعادة تدوير، ومساعد مواعيد الدواء. واجهة متاحة للجميع وتعمل على كل الأجهزة.">
   <meta name="theme-color" content="#0a58ca">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -20,6 +24,7 @@
         if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         r.setAttribute('data-theme', t);
         if (p.scale) r.style.setProperty('--fs', p.scale);
+        if (/^(ar|en|fr|es|de|tr)$/.test(p.lang)) { r.lang = p.lang; r.dir = p.lang === 'ar' ? 'rtl' : 'ltr'; }
       } catch (e) {}
     })();
   </script>
@@ -53,7 +58,6 @@
       <a href="#/home" data-nav="home">الرئيسية</a>
       <a href="#/sign" data-nav="sign">مترجم الإشارة</a>
       <a href="#/waste" data-nav="waste">دليل الفرز</a>
-      <a href="#/scam" data-nav="scam">فاحص النصب</a>
       <a href="#/meds" data-nav="meds">مواعيد الدواء</a>
     </nav>
 
@@ -61,6 +65,8 @@
       <svg class="ic ic-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
       <svg class="ic ic-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
     </button>
+
+    <select id="lang-select" class="lang-select" aria-label="اللغة" data-i18n-skip></select>
 
     <button type="button" class="btn btn-outline" id="open-settings" aria-haspopup="dialog">
       <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-access"/></svg>
@@ -83,15 +89,15 @@
       <div class="hero">
         <p class="eyebrow">منصة مجتمعية مجانية</p>
         <h1 id="h-home" tabindex="-1">تقنية بسيطة.. <span class="grad">تخدم الجميع</span></h1>
-        <p class="lead">أربع أدوات صغيرة تحل مشكلات حقيقية: التواصل مع الصم، الحفاظ على البيئة، الحماية من النصب الإلكتروني، والالتزام بمواعيد الدواء. كلها تعمل داخل متصفحك وبياناتك تبقى على جهازك.</p>
+        <p class="lead">ثلاث أدوات صغيرة تحل مشكلات حقيقية: التواصل مع الصم، الحفاظ على البيئة، والالتزام بمواعيد الدواء. كلها تعمل داخل متصفحك وبياناتك تبقى على جهازك.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#/scam">افحص رابطًا مشبوهًا الآن</a>
-          <a class="btn btn-outline btn-lg" href="#/sign">جرّب مترجم الإشارة</a>
+          <a class="btn btn-primary btn-lg" href="#/sign">جرّب مترجم الإشارة</a>
+          <a class="btn btn-outline btn-lg" href="#/waste">تصفّح دليل الفرز</a>
         </div>
       </div>
 
       <h2 class="sr-only">الأدوات</h2>
-      <div class="grid g-4 tools">
+      <div class="grid g-3 tools">
         <a class="tool card" href="#/sign">
           <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-hand"/></svg></span>
           <h3>مترجم الإشارة بالكاميرا</h3>
@@ -102,12 +108,6 @@
           <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-bin"/></svg></span>
           <h3>دليل الفرز وإعادة التدوير</h3>
           <p>ابحث عن أي مخلّف لتعرف أين يُرمى، وكيف تجهّزه، وكيف تعيد استخدامه بدل رميه.</p>
-          <span class="go">ابدأ الآن ←</span>
-        </a>
-        <a class="tool card" href="#/scam">
-          <span class="tool-ic" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <h3>فاحص الروابط والرسائل</h3>
-          <p>الصق رابطًا أو رسالة مريبة وسنكشف لك علامات النصب والتصيّد بشرح بسيط وواضح.</p>
           <span class="go">ابدأ الآن ←</span>
         </a>
         <a class="tool card" href="#/meds">
@@ -143,7 +143,7 @@
       <div class="story" data-story="sign"></div>
 
       <div class="note" role="note">
-        <strong>نسخة تجريبية:</strong> يتعرف النموذج حاليًا على قاموس أساسي من 8 إشارات للتجربة، وليس على لغة الإشارة العربية كاملة. القاموس قابل للتوسّع. الفيديو يُعالج داخل متصفحك ولا يُرسل لأي مكان.
+        <strong>نسخة تجريبية:</strong> تتعرف الكاميرا على مجموعة من الإشارات العملية المبسّطة، وليس على لغة الإشارة كاملة. وهناك عبارات جاهزة كثيرة تُضاف بالضغط على بطاقتها حتى بدون كاميرا. الفيديو يُعالج داخل متصفحك ولا يُرسل لأي مكان.
       </div>
 
       <div class="split">
@@ -181,12 +181,48 @@
             <button type="button" class="btn" id="s-back">⌫ احذف آخر كلمة</button>
             <button type="button" class="btn" id="s-copy">📋 نسخ</button>
             <button type="button" class="btn btn-outline" id="s-clear">مسح</button>
+            <button type="button" class="btn btn-danger" id="s-sos">🆘 شاشة الطوارئ بخط كبير</button>
+          </div>
+          <div id="hist-box" class="hist-box" hidden>
+            <p class="small muted">🕘 آخر الجمل (اضغط لإعادة نطقها)</p>
+            <div class="chips" id="hist"></div>
+            <button type="button" class="btn btn-sm btn-outline" id="hist-clear">مسح السجل</button>
           </div>
         </div>
       </div>
 
+      <div class="split split-even sign-extra">
+        <div class="card learn" id="learn">
+          <div class="head-row">
+            <h2 class="h3">🎮 وضع التعلّم</h2>
+            <button type="button" class="btn btn-sm" id="l-toggle">ابدأ التحدي</button>
+          </div>
+          <p class="muted" id="l-hint">قلّد الإشارة المعروضة أمام الكاميرا، والتطبيق يقول لك إن كانت صحيحة.</p>
+          <div id="l-body" hidden>
+            <div class="l-target"><span id="l-emoji" aria-hidden="true"></span><strong id="l-word"></strong></div>
+            <p id="l-how"></p>
+            <p class="l-fb" id="l-fb" role="status"></p>
+            <div class="row wrap-row"><button type="button" class="btn btn-outline" id="l-skip">إشارة أخرى</button><span class="muted" id="l-score"></span></div>
+          </div>
+        </div>
+        <div class="card" id="custom">
+          <h2 class="h3">⭐ إشاراتي وعباراتي</h2>
+          <p class="muted">أضف جملك المتكررة (عنوانك، اسم دوائك…) أو سجّل إشارتك الخاصة لتتعرف عليها الكاميرا.</p>
+          <div class="field">
+            <label for="c-word">الكلمة أو العبارة</label>
+            <input id="c-word" type="text" maxlength="60" autocomplete="off" placeholder="مثال: عنواني شارع النيل">
+          </div>
+          <div class="row wrap-row">
+            <button type="button" class="btn" id="c-phrase">➕ أضفها كعبارة</button>
+            <button type="button" class="btn btn-primary" id="c-rec">📷 سجّل إشارة بالكاميرا</button>
+          </div>
+          <ul class="med-list" id="c-list"></ul>
+        </div>
+      </div>
+
       <h2 class="section-title">قاموس الإشارات</h2>
-      <p class="muted">يمكنك أيضًا الضغط على أي بطاقة لإضافة الكلمة يدويًا، حتى بدون كاميرا.</p>
+      <p class="muted">اضغط على أي بطاقة لإضافة الكلمة أو العبارة إلى الجملة، حتى بدون كاميرا.</p>
+      <div class="chips" role="group" aria-label="تصفية القاموس حسب النوع" id="d-chips"></div>
       <div class="grid g-dict" id="dict"></div>
     </div>
   </section>
@@ -227,59 +263,6 @@
     </div>
   </section>
 
-  <!-- ===================== فاحص النصب ===================== -->
-  <section class="view" data-route="scam" aria-labelledby="h-scam" hidden>
-    <div class="wrap">
-      <header class="page-head">
-        <p class="eyebrow">حماية من الاحتيال</p>
-        <h1 id="h-scam" tabindex="-1">فاحص الروابط والرسائل المشبوهة</h1>
-        <p class="lead">الصق الرسالة أو الرابط كما وصلك. نحلّله على جهازك فقط ولا نفتح الرابط ولا نرسل أي شيء لأي خادم.</p>
-      </header>
-
-      <div class="story" data-story="scam"></div>
-
-      <div class="split split-even">
-        <form class="card" id="scam-form" novalidate>
-          <div class="field">
-            <label for="scam-text">نص الرسالة أو الرابط</label>
-            <textarea id="scam-text" rows="7" placeholder="الصق هنا…" aria-describedby="scam-hint scam-err"></textarea>
-            <p class="hint" id="scam-hint">يمكنك لصق رسالة كاملة تحتوي رابطًا أو أكثر.</p>
-            <p class="error" id="scam-err" role="alert"></p>
-          </div>
-          <div class="row wrap-row">
-            <button type="submit" class="btn btn-primary btn-lg">🔍 افحص الآن</button>
-            <button type="button" class="btn btn-outline" id="scam-clear">مسح</button>
-          </div>
-          <div class="examples">
-            <p class="small muted">جرّب مثالًا:</p>
-            <div class="row wrap-row">
-              <button type="button" class="btn btn-sm" data-ex="0">رسالة بنك</button>
-              <button type="button" class="btn btn-sm" data-ex="1">جائزة وهمية</button>
-              <button type="button" class="btn btn-sm" data-ex="2">شحنة معلّقة</button>
-              <button type="button" class="btn btn-sm" data-ex="3">رسالة عادية</button>
-            </div>
-          </div>
-        </form>
-
-        <div class="card result" id="scam-result" aria-live="polite">
-          <div class="empty">
-            <div class="empty-ic" aria-hidden="true">🛡️</div>
-            <p>ستظهر نتيجة الفحص هنا.</p>
-          </div>
-        </div>
-      </div>
-
-      <h2 class="section-title">أشهر أساليب النصب وكيف تتجنبها</h2>
-      <div class="acc">
-        <details><summary>رسائل «حسابك سيتم إيقافه»</summary><p>تنتحل صفة بنك أو شركة اتصالات وتطلب منك الدخول لرابط وتحديث بياناتك. الجهات الرسمية لا تطلب منك كلمة المرور أو كود التحقق أبدًا. افتح تطبيق الجهة بنفسك بدل الضغط على الرابط.</p></details>
-        <details><summary>الجوائز والسحوبات الوهمية</summary><p>«مبروك ربحت!» ثم يُطلب منك دفع رسوم أو إدخال بيانات بطاقتك. لا توجد جائزة حقيقية تتطلب منك الدفع مقدمًا.</p></details>
-        <details><summary>شحنات وطرود معلّقة</summary><p>رسالة عن طرد عالق برسوم صغيرة. الهدف سرقة بيانات بطاقتك. تأكد من شركة الشحن عبر موقعها الرسمي أو رقم خدمة العملاء المعروف.</p></details>
-        <details><summary>كود التحقق (OTP)</summary><p>أي شخص يطلب منك كودًا وصلك برسالة هو يحاول دخول حسابك. لا تشاركه حتى مع من يدّعي أنه موظف دعم.</p></details>
-        <details><summary>فرص عمل واستثمار «مضمون الربح»</summary><p>الأرباح المضمونة والسريعة علامة تحذير. ابتعد عن أي جهة تطلب تحويل مبالغ أو شراء بطاقات شحن.</p></details>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== مواعيد الدواء ===================== -->
   <section class="view" data-route="meds" aria-labelledby="h-meds" hidden>
     <div class="wrap">
@@ -290,6 +273,16 @@
       </header>
 
       <div class="story" data-story="meds"></div>
+
+      <div class="profile-bar" id="profile-bar">
+        <label for="profile-select">👤 الشخص</label>
+        <select id="profile-select" data-i18n-skip></select>
+        <button type="button" class="btn btn-sm" id="profile-add">➕ شخص جديد</button>
+        <button type="button" class="btn btn-sm btn-outline" id="profile-rename">✎ تعديل الاسم</button>
+        <button type="button" class="btn btn-sm btn-danger" id="profile-del" hidden>🗑 حذف الشخص</button>
+      </div>
+
+      <div class="stock-warn" id="stock-warn" role="status" hidden></div>
 
       <div class="card next-card" id="next-card" aria-live="off"></div>
 
@@ -361,6 +354,39 @@
                 <input id="m-notes" type="text" autocomplete="off" placeholder="اختياري">
               </div>
             </div>
+            <div class="field two">
+              <div>
+                <label for="m-repeat">التكرار</label>
+                <select id="m-repeat">
+                  <option value="daily">كل يوم</option>
+                  <option value="weekdays">أيام محددة من الأسبوع</option>
+                  <option value="interval">كل عدة أيام</option>
+                </select>
+              </div>
+              <div id="m-every-box" hidden>
+                <label for="m-every">كل كم يوم؟</label>
+                <input id="m-every" type="number" min="2" max="60" value="2" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field" id="m-days-box" hidden>
+              <label id="m-days-label">أيام الأسبوع</label>
+              <div class="chips" id="m-days" role="group" aria-labelledby="m-days-label"></div>
+            </div>
+            <div class="field two">
+              <div>
+                <label for="m-start">تاريخ البداية</label>
+                <input id="m-start" type="date">
+              </div>
+              <div>
+                <label for="m-end">تاريخ الانتهاء (اختياري)</label>
+                <input id="m-end" type="date">
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-stock">عدد الجرعات المتبقية في العبوة</label>
+              <input id="m-stock" type="number" min="0" max="9999" inputmode="numeric" aria-describedby="m-stock-hint" placeholder="اختياري، مثال: 30">
+              <p class="hint" id="m-stock-hint">سننبّهك قبل أن تنتهي الكمية بأسبوع.</p>
+            </div>
             <p class="error" id="m-err" role="alert"></p>
             <div class="row wrap-row">
               <button type="submit" class="btn btn-primary btn-lg" id="m-submit">حفظ الدواء</button>
@@ -385,6 +411,12 @@
           <div class="card">
             <h2 class="h3">أدويتي</h2>
             <ul class="med-list" id="med-list"></ul>
+            <div class="row wrap-row med-tools">
+              <button type="button" class="btn btn-sm" id="med-export">⬇ تصدير أدويتي</button>
+              <button type="button" class="btn btn-sm" id="med-import-btn">⬆ استيراد</button>
+              <button type="button" class="btn btn-sm" id="med-print">🖨 طباعة الجدول</button>
+              <input type="file" id="med-import" accept="application/json,.json" hidden aria-label="اختر ملف الأدوية">
+            </div>
           </div>
         </div>
       </div>
@@ -397,6 +429,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>سند — مشروع واجهة أمامية (HTML / CSS / JS) بدون خوادم. بياناتك محفوظة على جهازك فقط.</p>
+    <button type="button" class="btn btn-outline" id="install-btn" hidden>📲 ثبّت التطبيق على جهازك</button>
   </div>
 </footer>
 
@@ -405,11 +438,21 @@
   <a href="#/home" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a>
   <a href="#/sign" data-nav="sign"><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span>الإشارة</span></a>
   <a href="#/waste" data-nav="waste"><svg class="ic" aria-hidden="true"><use href="#i-bin"/></svg><span>الفرز</span></a>
-  <a href="#/scam" data-nav="scam"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>النصب</span></a>
   <a href="#/meds" data-nav="meds"><svg class="ic" aria-hidden="true"><use href="#i-pill"/></svg><span>الدواء</span></a>
 </nav>
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- شاشة الطوارئ: عبارة بخط ضخم تُعرض لأي شخص -->
+<dialog id="sos" class="sos" aria-labelledby="sos-text">
+  <p class="sos-ic" aria-hidden="true">🆘</p>
+  <p class="sos-text" id="sos-text" role="alert"></p>
+  <div class="sos-chips" id="sos-chips" role="group" aria-label="اختر العبارة"></div>
+  <button type="button" class="btn btn-lg" id="sos-close">✕ إغلاق</button>
+</dialog>
+
+<!-- ورقة الطباعة (تظهر عند الطباعة فقط) -->
+<div id="print-sheet" aria-hidden="true"></div>
 
 <!-- لوحة إعدادات الوصول -->
 <dialog id="settings" aria-labelledby="set-title">
@@ -445,6 +488,12 @@
   </div>
 </dialog>
 
+<script src="lang/ar.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/tr.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
