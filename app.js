@@ -245,16 +245,51 @@ if (typeof document !== 'undefined') {
       $('#toasts').appendChild(d);
       setTimeout(() => d.remove(), 3600);
     }
+    /* ---- النطق: يُقسَّم النص حسب الخط (عربي / لاتيني) ويُنطق كل جزء بصوت لغته ---- */
+    let _voices = [];
+    function loadVoices() { try { _voices = speechSynthesis.getVoices() || []; } catch (e) { _voices = []; } }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; }
+    }
+    function pickVoice(code) {
+      if (!_voices.length) loadVoices();
+      const c = code.toLowerCase(), base = c.split('-')[0];
+      return _voices.find((x) => x.lang && x.lang.toLowerCase().replace('_', '-') === c)
+        || _voices.find((x) => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith(base)) || null;
+    }
+    function speechParts(text) {
+      const AR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+      const parts = [];
+      text.split(/(\s+)/).forEach((tok) => {
+        if (!tok) return;
+        const isAr = AR.test(tok);
+        const last = parts[parts.length - 1];
+        if (/^\s+$/.test(tok) || !/[\p{L}\p{N}]/u.test(tok)) { if (last) last.t += tok; else parts.push({ ar: false, t: tok }); return; }
+        if (last && last.ar === isAr) last.t += tok; else parts.push({ ar: isAr, t: tok });
+      });
+      return parts.filter((x) => x.t.trim());
+    }
     function speak(text) {
       if (!('speechSynthesis' in window)) return false;
       try {
         speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = SPEECH[lang];
-        u.rate = 0.95;
-        const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(lang));
-        if (v) u.voice = v;
-        speechSynthesis.speak(u);
+        const parts = speechParts(text);
+        const hasAr = parts.some((x) => x.ar);
+        const arVoice = pickVoice('ar-SA') || pickVoice('ar');
+        if (hasAr && !arVoice && _voices.length) toast(T('لا يوجد صوت عربي في جهازك — ثبّت صوت عربي من إعدادات النطق (Text-to-speech)'));
+        const run = () => {
+          parts.forEach((part) => {
+            const u = new SpeechSynthesisUtterance(part.t);
+            const code = part.ar ? 'ar-SA' : (lang === 'ar' ? 'en-US' : SPEECH[lang]);
+            u.lang = code;
+            u.rate = 0.95;
+            const v = part.ar ? arVoice : pickVoice(code);
+            if (v) { u.voice = v; u.lang = v.lang; }
+            speechSynthesis.speak(u);
+          });
+        };
+        setTimeout(run, 60); /* تفادي خلل المتصفح بعد cancel() مباشرة */
         return true;
       } catch (e) { return false; }
     }
@@ -779,7 +814,7 @@ if (typeof document !== 'undefined') {
       let formTimes = [];
       let audioCtx = null;
 
-      const FOOD = { any: 'في أي وقت', before: 'قبل الأكل', with: 'مع الأكل', after: 'بعد الأكل' };
+      const FOOD = { any: 'في أي وقت', before: 'قبل الأكل', with: 'مع الأكل', after: 'بعد الأكل', water: 'مع شرب الماء' };
       const food = (k) => T(FOOD[k] || '');
       const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
@@ -866,7 +901,8 @@ if (typeof document !== 'undefined') {
           el.setAttribute('role', 'alert');
           el.innerHTML = `
             <h2>${d.med.kind || '💊'} ${T("حان موعد دوائك")}</h2>
-            <p><strong>${esc(d.med.name)}</strong>${d.med.dose ? ' — ' + esc(d.med.dose) : ''} (${esc(food(d.med.food))})</p>
+            <p class="g-q"><strong>${esc(askText(d))}</strong></p>
+            ${d.med.dose ? `<p class="g-dose">💊 ${esc(d.med.dose)}</p>` : ''}
             ${profiles.length > 1 ? `<p class="small">👤 ${esc(pname(d.pid))}</p>` : ''}
             <div class="row">
               <button type="button" class="btn btn-ok btn-lg" data-a="take">${T("✔ تناولته")}</button>
@@ -887,11 +923,36 @@ if (typeof document !== 'undefined') {
           box.appendChild(el);
         }
       }
+      /* جملة السؤال: «هل تناولت بنادول بعد الأكل؟» — بدون ذكر وقت الأكل إن كان «في أي وقت» */
+      function askText(d) {
+        const k = d.med.food;
+        return k && k !== 'any' && FOOD[k] ? T('هل تناولت {n} {f}؟', { n: d.med.name, f: food(k) }) : T('هل تناولت {n}؟', { n: d.med.name });
+      }
+      /* النص المنطوق: بتشكيل «تَنَاوَلْتَ» (اللام ساكنة والتاء مفتوحة) في العربية فقط — العرض على الشاشة بدون تغيير */
+      function spokenText(d) {
+        const name = String(d.med.name || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, ' ').replace(/\s+/g, ' ').trim();
+        let msg = askText(d).replace(d.med.name, '\u0001');
+        if (lang === 'ar') msg = msg.replace('تناولت', 'تَنَاوَلْتَ');
+        msg = msg.replace('\u0001', name);
+        if (profiles.length > 1) msg += T('، لـ {p}', { p: pname(d.pid) });
+        return msg.replace(/\s+/g, ' ').trim();
+      }
+      /* تكرار التنبيه (نغمة + نطق) كل 15 ثانية إلى أن يُغلق التنبيه بـ «تناولته» / «تأجيل» / «تخطي» */
+      const repeaters = {};
+      function startRepeat(d, id) {
+        if (repeaters[id]) return;
+        repeaters[id] = setInterval(() => {
+          if (!document.getElementById('al-' + id)) { clearInterval(repeaters[id]); delete repeaters[id]; return; }
+          beep();
+          if (prefs.voice) setTimeout(() => { if (document.getElementById('al-' + id)) speak(spokenText(d)); }, prefs.sound ? 950 : 0);
+        }, 15000);
+      }
       function fireAlert(d, id, real = true) {
         showAlert(d, id, real);
         beep();
-        const msg = T('حان موعد دواء {n}', { n: d.med.name }) + (d.med.dose ? T('، الجرعة {d}', { d: d.med.dose }) : '') + (profiles.length > 1 ? T('، لـ {p}', { p: pname(d.pid) }) : '');
-        if (prefs.voice) speak(msg);
+        const msg = askText(d) + (profiles.length > 1 ? T('، لـ {p}', { p: pname(d.pid) }) : '');
+        if (prefs.voice) setTimeout(() => speak(spokenText(d)), prefs.sound ? 950 : 0);
+        startRepeat(d, id);
         try {
           if ('Notification' in window && Notification.permission === 'granted') {
             new Notification(T('حان موعد الدواء'), { body: msg, tag: id, lang, dir: dirOf(lang), requireInteraction: true });
@@ -1043,36 +1104,89 @@ if (typeof document !== 'undefined') {
       function syncRepeat() { const r = f.repeat.value; $('#m-every-box').hidden = r !== 'interval'; $('#m-days-box').hidden = r !== 'weekdays'; }
       f.repeat.addEventListener('change', syncRepeat);
       $('#m-days').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (!b) return; const d = +b.dataset.d; formDays = formDays.includes(d) ? formDays.filter((x) => x !== d) : [...formDays, d]; renderDays(); });
+      /* ---- منتقي الوقت ---- */
+      const tp = { h: 8, m: 0, pm: false };
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const tpValue = () => `${pad2((tp.h % 12) + (tp.pm ? 12 : 0))}:${pad2(tp.m)}`;
+      const TP_PRESETS = [['🌅', 'الصباح', '08:00'], ['☀️', 'الظهر', '14:00'], ['🌇', 'المساء', '20:00'], ['🌙', 'قبل النوم', '22:00']];
+      function tpRender() {
+        const h = $('#tp-h'), m = $('#tp-m');
+        h.value = String(tp.h); m.value = pad2(tp.m);
+        h.setAttribute('aria-valuenow', tp.h); m.setAttribute('aria-valuenow', tp.m);
+        $('#tp-am').setAttribute('aria-pressed', String(!tp.pm));
+        $('#tp-pm').setAttribute('aria-pressed', String(tp.pm));
+      }
+      function tpStep(part, dir, step) {
+        if (part === 'h') tp.h = ((tp.h - 1 + dir + 12) % 12) + 1;
+        else if (step === 5) tp.m = ((dir > 0 ? (Math.floor(tp.m / 5) + 1) * 5 : (Math.ceil(tp.m / 5) - 1) * 5) + 60) % 60;
+        else tp.m = (tp.m + dir + 60) % 60;
+        tpRender();
+      }
+      function tpDefault() {
+        const n = new Date(); n.setMinutes(Math.ceil((n.getMinutes() + 1) / 5) * 5, 0, 0);
+        tp.h = n.getHours() % 12 || 12; tp.m = n.getMinutes(); tp.pm = n.getHours() >= 12;
+        tpRender();
+      }
+      function tpCommit(part) {
+        const el = $(part === 'h' ? '#tp-h' : '#tp-m');
+        const n = parseInt(el.value.replace(/[^0-9]/g, ''), 10);
+        if (Number.isNaN(n)) { tpRender(); return; }
+        if (part === 'h') {
+          if (n >= 13 && n <= 23) { tp.h = n - 12; tp.pm = true; }
+          else if (n === 0) { tp.h = 12; tp.pm = false; }
+          else tp.h = Math.min(12, Math.max(1, n));
+        } else tp.m = Math.min(59, Math.max(0, n));
+        tpRender();
+      }
+      ['h', 'm'].forEach((part) => {
+        $('#tp-' + part + '-up').addEventListener('click', () => tpStep(part, 1, 5));
+        $('#tp-' + part + '-dn').addEventListener('click', () => tpStep(part, -1, 5));
+        const inp = $('#tp-' + part);
+        inp.addEventListener('focus', () => inp.select());
+        inp.addEventListener('change', () => tpCommit(part));
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowUp') { e.preventDefault(); tpCommit(part); tpStep(part, 1, e.shiftKey ? 5 : 1); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); tpCommit(part); tpStep(part, -1, e.shiftKey ? 5 : 1); }
+          else if (e.key === 'Enter') { e.preventDefault(); tpCommit(part); addTime(); }
+        });
+      });
+      $('#tp-am').addEventListener('click', () => { tp.pm = false; tpRender(); });
+      $('#tp-pm').addEventListener('click', () => { tp.pm = true; tpRender(); });
+      $('#tp-presets').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-t]'); if (!b) return;
+        const v = b.dataset.t;
+        if (formTimes.includes(v)) { formTimes = formTimes.filter((t) => t !== v); renderFormTimes(); }
+        else addTime(v);
+      });
       function renderFormTimes() {
         const ul = $('#m-times');
         ul.innerHTML = formTimes.map((t) => `<li>${fmt(t)}<button type="button" data-rm="${t}" aria-label="${esc(T('حذف الموعد {t}', { t: fmt(t) }))}">✕</button></li>`).join('');
+        $('#tp-presets').innerHTML = TP_PRESETS.map(([ic, name, v]) => `<button type="button" class="chip" data-t="${v}" aria-pressed="${formTimes.includes(v)}"><span aria-hidden="true">${ic}</span> ${esc(T(name))} ${fmt(v)}</button>`).join('');
       }
-      function addTime() {
-        const v = f.time.value;
-        if (!v) { f.err.textContent = T('اختر وقتاً أولاً.'); f.time.focus(); return; }
+      function addTime(v) {
+        v = typeof v === 'string' ? v : tpValue();
         if (formTimes.includes(v)) { f.err.textContent = T('هذا الموعد مضاف بالفعل.'); return; }
         f.err.textContent = '';
         formTimes.push(v); formTimes.sort((a, b) => toMin(a) - toMin(b));
-        f.time.value = ''; renderFormTimes();
+        renderFormTimes();
+        announce(T('أُضيف الموعد {t}', { t: fmt(v) }));
       }
       function resetForm() {
         editing = null; formTimes = []; formDays = [];
-        $('#med-form').reset(); renderFormTimes();
+        $('#med-form').reset(); renderFormTimes(); tpDefault();
         f.start.value = dateKey(); renderDays(); syncRepeat();
         f.err.textContent = ''; f.name.removeAttribute('aria-invalid');
         $('#form-title').textContent = T('إضافة دواء'); $('#m-submit').textContent = T('حفظ الدواء'); $('#m-cancel').hidden = true;
       }
-      $('#m-add-time').addEventListener('click', addTime);
-      f.time.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addTime(); } });
-      $('#m-times').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { formTimes = formTimes.filter((t) => t !== b.dataset.rm); renderFormTimes(); } });
+      $('#m-add-time').addEventListener('click', () => addTime());
+            $('#m-times').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { formTimes = formTimes.filter((t) => t !== b.dataset.rm); renderFormTimes(); } });
       $('#m-cancel').addEventListener('click', resetForm);
 
       $('#med-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (f.time.value && !formTimes.includes(f.time.value)) addTime();
         const name = f.name.value.trim();
         if (!name) { f.err.textContent = T('من فضلك اكتب اسم الدواء.'); f.name.setAttribute('aria-invalid', 'true'); f.name.focus(); return; }
-        if (!formTimes.length) { f.err.textContent = T('أضف موعداً واحداً على الأقل.'); f.time.focus(); return; }
+        if (!formTimes.length) { f.err.textContent = T('أضف موعداً واحداً على الأقل.'); $('#m-add-time').focus(); return; }
         if (f.repeat.value === 'weekdays' && !formDays.length) { f.err.textContent = T('اختر يوماً واحداً على الأقل.'); return; }
         if (f.end.value && f.end.value < (f.start.value || dateKey())) { f.err.textContent = T('تاريخ الانتهاء قبل تاريخ البداية.'); f.end.focus(); return; }
         f.name.removeAttribute('aria-invalid'); f.err.textContent = '';
@@ -1144,7 +1258,7 @@ if (typeof document !== 'undefined') {
         notifStatus();
       });
       $('#n-test').addEventListener('click', () => {
-        const d = { key: 'test', med: { name: T('دواء تجريبي'), dose: T('جرعة تجريبية'), kind: '💊', food: 'any' } };
+        const d = { key: 'test', med: { name: T('دواء تجريبي'), dose: T('جرعة تجريبية'), kind: '💊', food: 'after' } };
         const el = document.getElementById('al-test-' + 'x'); if (el) el.remove();
         fireAlert(d, 'test-x', false);
       });

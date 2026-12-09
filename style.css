@@ -240,6 +240,8 @@ img, svg, video, canvas { max-width: 100%; }
 [data-theme="contrast"] .card { border-width: 2px; }
 .card + .card { margin-block-start: 1.25rem; }
 .split > div > .card + .card, .split > .card + .card { margin-block-start: 1.25rem; }
+.split + .card { margin-block-start: 1.25rem; }
+.card + .note { margin-block-start: 1.25rem; }
 
 .grid { display: grid; gap: 1.1rem; }
 .g-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
@@ -249,9 +251,21 @@ img, svg, video, canvas { max-width: 100%; }
 .g-quiz { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: 1rem; }
 
 .split { display: grid; gap: 1.25rem; align-items: start; }
-@media (min-width: 62rem) {
-  .split { grid-template-columns: 1.1fr .9fr; }
-  .split-even { grid-template-columns: 1fr 1fr; }
+.split > * { min-width: 0; }
+@media (min-width: 56.01rem) {
+  .split { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .split-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  /* نموذج إضافة الدواء يتتبّع التمرير فلا يبقى جانب الشاشة فارغاً مع قائمة الجرعات الطويلة */
+  .split-meds > .split-side {
+    position: sticky;
+    inset-block-start: 5.5rem;
+    max-height: calc(100vh - 6.75rem);
+    overflow-y: auto;
+    padding: .25rem;
+    margin: -.25rem;
+    scrollbar-width: thin;
+  }
 }
 
 .row { display: flex; gap: .7rem; align-items: center; margin-block-start: 1rem; }
@@ -334,7 +348,7 @@ img, svg, video, canvas { max-width: 100%; }
 .field { margin-block-end: 1rem; }
 .field.two { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 label, legend { display: block; font-weight: 700; margin-block-end: .35rem; }
-input[type="text"], input[type="search"], input[type="time"], select, textarea {
+input[type="text"], input[type="search"], input[type="time"], input[type="date"], input[type="number"], select, textarea {
   width: 100%;
   min-height: 3rem;
   padding: .6rem .9rem;
@@ -532,6 +546,27 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
 .med-item .times { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .5rem; }
 .med-item .times span { padding: .05rem .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; font-weight: 700; }
 .med-item .row { margin-block-start: .5rem; }
+.meds-card .med-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); align-items: start; }
+.meds-card .empty { grid-column: 1 / -1; }
+
+/* ---------- منتقي وقت الدواء ---------- */
+.lbl { font-weight: 700; margin-block-end: .35rem; }
+.tp-sub { margin: .55rem 0 .2rem; color: var(--muted); font-size: .92rem; font-weight: 700; }
+.tp-presets { margin-block: .25rem .6rem; }
+.tp-presets .chip { display: inline-flex; align-items: center; gap: .35rem; }
+.tp { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; padding: .85rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; }
+.tp-col { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+.tp-btn { display: grid; place-items: center; width: 3.4rem; height: 2.3rem; padding: 0; border: 0; border-radius: 12px; background: var(--surface); color: var(--primary); cursor: pointer; transition: background .15s, transform .12s; -webkit-tap-highlight-color: transparent; }
+.tp-btn:hover { background: var(--primary-soft); }
+.tp-btn:active { transform: scale(.92); }
+.tp-btn .ic { width: 1.3rem; height: 1.3rem; }
+.tp .tp-val { width: 3.6rem; min-height: 3.4rem; padding: 0; text-align: center; font: inherit; font-size: 1.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 14px; }
+.tp .tp-val:focus { border-color: var(--primary); }
+.tp-sep { font-size: 1.9rem; font-weight: 800; line-height: 1; padding-block: .2rem; }
+.tp-ampm { display: flex; flex-direction: column; gap: .35rem; margin-inline-start: .3rem; }
+.tp-ampm .chip { min-width: 3.4rem; min-height: 2.4rem; padding-inline: .7rem; }
+.tp-add { flex: 1 1 100%; margin-block-start: .2rem; }
+@media (min-width: 30rem) { .tp-add { flex: 1 1 9rem; } }
 
 /* ---------- التنبيهات العامة ---------- */
 .global-alerts {
@@ -552,6 +587,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
 @keyframes drop { from { opacity: 0; transform: translateY(-20px) scale(.97); } to { opacity: 1; transform: none; } }
 .g-alert h2 { font-size: 1.35rem; }
 .g-alert p { margin-block: .15rem .8rem; font-size: 1.05rem; }
+.g-alert .g-q { font-size: 1.3rem; line-height: 1.6; }
+.g-alert .g-dose { margin-block: -.4rem .8rem; color: var(--muted); font-size: .95rem; }
 .g-alert .row { margin-block-start: 0; flex-wrap: wrap; }
 
 /* ---------- التوست ---------- */

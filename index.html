@@ -286,7 +286,7 @@
 
       <div class="card next-card" id="next-card" aria-live="off"></div>
 
-      <div class="split">
+      <div class="split split-meds">
         <div>
           <div class="card">
             <div class="head-row">
@@ -305,9 +305,23 @@
             <div class="bars" id="bars" role="img" aria-label="رسم بياني لنسبة الالتزام"></div>
             <p class="small muted" id="bars-note"></p>
           </div>
+
+          <div class="card">
+            <h2 class="h3">التنبيهات</h2>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" id="t-voice"><span>نطق التنبيه بصوت عالٍ</span></label>
+              <label class="switch"><input type="checkbox" id="t-sound"><span>صوت تنبيه</span></label>
+            </div>
+            <div class="row wrap-row">
+              <button type="button" class="btn" id="n-perm">🔔 تفعيل إشعارات المتصفح</button>
+              <button type="button" class="btn btn-outline" id="n-test">جرّب التنبيه الآن</button>
+            </div>
+            <p class="small muted" id="n-status"></p>
+            <p class="small muted">ملاحظة: التذكير يعمل طالما الصفحة مفتوحة في المتصفح (حتى لو كانت في الخلفية).</p>
+          </div>
         </div>
 
-        <div>
+        <div class="split-side">
           <form class="card" id="med-form" novalidate>
             <h2 class="h3" id="form-title">إضافة دواء</h2>
             <div class="field">
@@ -330,13 +344,31 @@
                 </select>
               </div>
             </div>
-            <div class="field">
-              <label for="m-time">مواعيد التناول</label>
-              <div class="time-row">
-                <input id="m-time" type="time" aria-describedby="m-time-hint">
-                <button type="button" class="btn" id="m-add-time">+ أضف الموعد</button>
+            <div class="field" role="group" aria-labelledby="m-time-label">
+              <div class="lbl" id="m-time-label">مواعيد التناول</div>
+              <input id="m-time" type="hidden" value="">
+              <p class="tp-sub">مواعيد جاهزة بضغطة واحدة</p>
+              <div class="chips tp-presets" id="tp-presets"></div>
+              <p class="tp-sub">أو حدّد وقتًا مخصصًا</p>
+              <div class="tp" dir="ltr">
+                <div class="tp-col">
+                  <button type="button" class="tp-btn" id="tp-h-up" aria-label="زيادة الساعة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                  <input class="tp-val" id="tp-h" type="text" inputmode="numeric" maxlength="2" autocomplete="off" role="spinbutton" aria-label="الساعة" aria-valuemin="1" aria-valuemax="12" value="8">
+                  <button type="button" class="tp-btn" id="tp-h-dn" aria-label="تقليل الساعة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                </div>
+                <div class="tp-sep" aria-hidden="true">:</div>
+                <div class="tp-col">
+                  <button type="button" class="tp-btn" id="tp-m-up" aria-label="زيادة الدقائق"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                  <input class="tp-val" id="tp-m" type="text" inputmode="numeric" maxlength="2" autocomplete="off" role="spinbutton" aria-label="الدقائق" aria-valuemin="0" aria-valuemax="59" value="00">
+                  <button type="button" class="tp-btn" id="tp-m-dn" aria-label="تقليل الدقائق"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                </div>
+                <div class="tp-ampm" role="group" aria-label="صباحًا أو مساءً">
+                  <button type="button" class="chip" id="tp-am" aria-pressed="true">ص</button>
+                  <button type="button" class="chip" id="tp-pm" aria-pressed="false">م</button>
+                </div>
+                <button type="button" class="btn btn-primary tp-add" id="m-add-time">+ أضف الموعد</button>
               </div>
-              <p class="hint" id="m-time-hint">اختر الوقت ثم اضغط «أضف الموعد». يمكنك إضافة أكثر من موعد.</p>
+              <p class="hint" id="m-time-hint">اضغط على موعد جاهز أو حدّد الوقت ثم اضغط «أضف الموعد». يمكنك إضافة أكثر من موعد.</p>
               <ul class="chips-list" id="m-times" aria-label="المواعيد المضافة"></ul>
             </div>
             <div class="field two">
@@ -347,6 +379,7 @@
                   <option value="before">قبل الأكل</option>
                   <option value="with">مع الأكل</option>
                   <option value="after">بعد الأكل</option>
+                  <option value="water">مع شرب الماء</option>
                 </select>
               </div>
               <div>
@@ -393,31 +426,17 @@
               <button type="button" class="btn btn-outline" id="m-cancel" hidden>إلغاء التعديل</button>
             </div>
           </form>
+        </div>
+      </div>
 
-          <div class="card">
-            <h2 class="h3">التنبيهات</h2>
-            <div class="toggles">
-              <label class="switch"><input type="checkbox" id="t-voice"><span>نطق التنبيه بصوت عالٍ</span></label>
-              <label class="switch"><input type="checkbox" id="t-sound"><span>صوت تنبيه</span></label>
-            </div>
-            <div class="row wrap-row">
-              <button type="button" class="btn" id="n-perm">🔔 تفعيل إشعارات المتصفح</button>
-              <button type="button" class="btn btn-outline" id="n-test">جرّب التنبيه الآن</button>
-            </div>
-            <p class="small muted" id="n-status"></p>
-            <p class="small muted">ملاحظة: التذكير يعمل طالما الصفحة مفتوحة في المتصفح (حتى لو كانت في الخلفية).</p>
-          </div>
-
-          <div class="card">
-            <h2 class="h3">أدويتي</h2>
-            <ul class="med-list" id="med-list"></ul>
-            <div class="row wrap-row med-tools">
-              <button type="button" class="btn btn-sm" id="med-export">⬇ تصدير أدويتي</button>
-              <button type="button" class="btn btn-sm" id="med-import-btn">⬆ استيراد</button>
-              <button type="button" class="btn btn-sm" id="med-print">🖨 طباعة الجدول</button>
-              <input type="file" id="med-import" accept="application/json,.json" hidden aria-label="اختر ملف الأدوية">
-            </div>
-          </div>
+      <div class="card meds-card">
+        <h2 class="h3">أدويتي</h2>
+        <ul class="med-list" id="med-list"></ul>
+        <div class="row wrap-row med-tools">
+          <button type="button" class="btn btn-sm" id="med-export">⬇ تصدير أدويتي</button>
+          <button type="button" class="btn btn-sm" id="med-import-btn">⬆ استيراد</button>
+          <button type="button" class="btn btn-sm" id="med-print">🖨 طباعة الجدول</button>
+          <input type="file" id="med-import" accept="application/json,.json" hidden aria-label="اختر ملف الأدوية">
         </div>
       </div>
 

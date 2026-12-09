@@ -1,5 +1,5 @@
 /* سند — Service Worker: يخزّن ملفات التطبيق ليعمل بدون إنترنت. الشبكة أولًا، ثم النسخة المخزّنة عند انقطاعها. */
-const CACHE = 'sanad-v3';
+const CACHE = 'sanad-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'lang/ar.js', 'lang/en.js', 'lang/fr.js', 'lang/es.js', 'lang/de.js', 'lang/tr.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
