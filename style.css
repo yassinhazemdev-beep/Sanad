@@ -484,42 +484,6 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
 .quiz .btn[data-state="right"] { background: var(--ok); color: var(--ok-ink); }
 .quiz .btn[data-state="wrong"] { background: var(--bad); color: var(--bad-ink); }
 
-/* ---------- فاحص النصب ---------- */
-.examples { margin-block-start: 1.25rem; padding-block-start: 1rem; border-block-start: 1px solid var(--border); }
-.examples .row { margin-block-start: .4rem; }
-.result { min-height: 18rem; }
-.verdict { display: flex; align-items: center; gap: .9rem; padding: 1rem; border-radius: 14px; margin-block-end: 1rem; border: 2px solid; }
-.verdict .big { font-size: 2.4rem; line-height: 1; }
-.verdict h2 { font-size: 1.4rem; }
-.verdict p { font-size: .95rem; }
-.verdict.low { background: var(--ok-soft); border-color: var(--ok); }
-.verdict.mid { background: var(--warn-soft); border-color: var(--warn); }
-.verdict.high { background: var(--bad-soft); border-color: var(--bad); }
-.meter { position: relative; height: 1rem; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-block-end: .35rem; }
-.meter-fill { height: 100%; border-radius: 99px; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
-.meter-fill.low { background: var(--ok); }
-.meter-fill.mid { background: var(--warn); }
-.meter-fill.high { background: var(--bad); }
-.meter-label { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-block-end: 1rem; }
-.findings { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
-.findings li { padding: .7rem .9rem; border-radius: 12px; background: var(--surface-2); border-inline-start: 6px solid var(--border); }
-.findings li.high { border-inline-start-color: var(--bad); }
-.findings li.med { border-inline-start-color: var(--warn); }
-.findings li.low { border-inline-start-color: var(--ok); }
-.findings .sev { font-weight: 800; font-size: .85rem; margin-inline-end: .4rem; }
-.findings strong { display: block; }
-.findings span.why { color: var(--muted); font-size: .95rem; }
-.advice { background: var(--primary-soft); border-radius: 14px; padding: .9rem 1.1rem; }
-[data-theme="contrast"] .advice { background: transparent; border: 2px solid var(--primary); }
-.advice h3 { font-size: 1.05rem; margin-block-end: .3rem; }
-.advice ul { margin: 0; padding-inline-start: 1.2rem; }
-.urls { font-size: .9rem; direction: ltr; text-align: left; word-break: break-all; color: var(--muted); margin-block-end: 1rem; }
-
-.acc details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-block-end: .6rem; }
-.acc summary { cursor: pointer; padding: .9rem 1.1rem; font-weight: 800; min-height: 3rem; list-style-position: inside; }
-.acc details[open] summary { color: var(--primary); }
-.acc details p { padding: 0 1.1rem 1rem; color: var(--muted); }
-
 /* ---------- مواعيد الدواء ---------- */
 .next-card { margin-block-end: 1.25rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
 .next-card .ico { font-size: 3rem; }
@@ -697,7 +661,7 @@ dialog[open] { animation: enter .3s ease both; }
 .nav-bottom {
   position: fixed; z-index: 60; inset-inline: 0; inset-block-end: 0;
   display: none;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   background: var(--surface);
   border-block-start: 1px solid var(--border);
   padding-block-end: env(safe-area-inset-bottom);
@@ -731,9 +695,67 @@ dialog[open] { animation: enter .3s ease both; }
 
 @media (forced-colors: active) {
   .btn, .card, .chip { border: 2px solid CanvasText; }
-  .meter-fill, .progress-fill, .hold-fill, .bar-body { background: Highlight; }
+  .progress-fill, .hold-fill, .bar-body { background: Highlight; }
 }
 
 @media print {
   .site-header, .nav-bottom, .toasts, .global-alerts { display: none !important; }
 }
+
+/* ---------- اختيار اللغة وفلتر القاموس ---------- */
+.lang-select {
+  min-height: 3rem; max-width: 7.5rem; padding-inline: .6rem;
+  font: inherit; font-weight: 700; color: var(--text); background: var(--surface);
+  border: 2px solid var(--border); border-radius: 12px; cursor: pointer;
+}
+.lang-select:hover { border-color: var(--primary); }
+.sign-card { position: relative; }
+.sign-card .tag { position: absolute; inset-block-start: .5rem; inset-inline-end: .6rem; font-size: .95rem; opacity: .85; }
+#d-chips { margin-block: .75rem 1.1rem; }
+
+/* ---------- تحذير نقص الدواء ---------- */
+.stock-warn {
+  margin-block: 0 1rem; padding: .9rem 1.1rem; border-radius: 16px; font-weight: 700;
+  background: var(--warn-soft); color: var(--warn); border: 2px solid var(--warn);
+}
+.stock-warn p { margin: .15rem 0; }
+.med-tools { margin-block-start: 1rem; }
+
+/* ---------- شاشة الطوارئ ---------- */
+dialog.sos {
+  position: fixed; inset: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  margin: 0; border: 0; border-radius: 0; background: #b3261e; color: #fff;
+  flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem;
+  padding: 1.5rem; text-align: center; overflow: auto;
+}
+dialog.sos[open] { display: flex; animation: none; }
+dialog.sos::backdrop { background: #b3261e; }
+.sos-ic { margin: 0; font-size: clamp(3rem, 12vw, 6rem); line-height: 1; }
+.sos-text { margin: 0; font-size: clamp(2.2rem, 9vw, 6.5rem); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.sos-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 60rem; }
+dialog.sos .btn { background: #fff; color: #7a0f09; border-color: #fff; }
+dialog.sos .btn-primary { background: #ffd8d4; border: 3px solid #fff; }
+
+/* ---------- الطباعة: جدول الأدوية فقط ---------- */
+#print-sheet { display: none; }
+@media print {
+  body > *:not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block; color: #000; background: #fff; padding: 1rem; }
+  #print-sheet table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+  #print-sheet th, #print-sheet td { border: 1px solid #000; padding: .4rem .6rem; text-align: start; }
+}
+
+/* ---------- الأشخاص، الإشارات الشخصية، التعلّم ---------- */
+.profile-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: 0 1rem; font-weight: 700; }
+.profile-bar select { min-height: 2.75rem; padding-inline: .6rem; font: inherit; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
+.sign-extra { margin-block: 1.5rem; }
+.sc { position: relative; display: flex; }
+.sc > .sign-card { width: 100%; }
+.fav { position: absolute; inset-block-start: .3rem; inset-inline-start: .35rem; min-width: 2.5rem; min-height: 2.5rem; border: 0; background: transparent; font-size: 1.4rem; line-height: 1; color: var(--primary); cursor: pointer; }
+.hist-box { margin-block-start: 1rem; }
+.hist-box .chip { max-width: 100%; text-align: start; }
+.l-target { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; }
+#l-emoji { font-size: 3.2rem; line-height: 1; }
+.l-fb { min-height: 1.6rem; font-weight: 700; }
+.l-fb.ok { color: var(--ok, #1a7f37); }
+.l-fb.no { color: var(--bad); }
