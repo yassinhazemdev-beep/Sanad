@@ -1,0 +1,295 @@
+{
+  "app": "sanad",
+  "version": 1,
+  "meds": [
+    {
+      "id": "sample01",
+      "name": "باراسيتامول",
+      "dose": "قرص 500 ملجم",
+      "kind": "💊",
+      "times": [
+        "08:00",
+        "14:00",
+        "20:00"
+      ],
+      "food": "after",
+      "notes": "عند الحاجة للصداع",
+      "stock": 24,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample02",
+      "name": "Panadol Extra",
+      "dose": "قرصان",
+      "kind": "💊",
+      "times": [
+        "09:00",
+        "21:00"
+      ],
+      "food": "with",
+      "notes": "",
+      "stock": 12,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample03",
+      "name": "باي آل كوفان",
+      "dose": "قرص واحد",
+      "kind": "💊",
+      "times": [
+        "10:30",
+        "18:30"
+      ],
+      "food": "after",
+      "notes": "دواء الصداع",
+      "stock": 30,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample04",
+      "name": "ميتفورمين 500",
+      "dose": "قرص واحد",
+      "kind": "💊",
+      "times": [
+        "08:00",
+        "20:00"
+      ],
+      "food": "with",
+      "notes": "",
+      "stock": 40,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample05",
+      "name": "Augmentin 1g",
+      "dose": "قرص واحد",
+      "kind": "💊",
+      "times": [
+        "09:00",
+        "21:00"
+      ],
+      "food": "after",
+      "notes": "كورس 10 أيام",
+      "stock": 20,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-04",
+      "end": "2026-12-14"
+    },
+    {
+      "id": "sample06",
+      "name": "شراب الكحة",
+      "dose": "ملعقة كبيرة",
+      "kind": "🧴",
+      "times": [
+        "13:00",
+        "22:00"
+      ],
+      "food": "any",
+      "notes": "",
+      "stock": null,
+      "repeat": "weekdays",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample07",
+      "name": "قطرة العين",
+      "dose": "قطرتان في كل عين",
+      "kind": "💧",
+      "times": [
+        "07:30",
+        "19:30"
+      ],
+      "food": "any",
+      "notes": "",
+      "stock": null,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample08",
+      "name": "Insulin Mixtard",
+      "dose": "10 وحدات",
+      "kind": "💉",
+      "times": [
+        "07:00",
+        "19:00"
+      ],
+      "food": "before",
+      "notes": "قبل الأكل بنصف ساعة",
+      "stock": 15,
+      "repeat": "daily",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample09",
+      "name": "كريم مرطب",
+      "dose": "طبقة رقيقة",
+      "kind": "🧪",
+      "times": [
+        "22:30"
+      ],
+      "food": "any",
+      "notes": "",
+      "stock": null,
+      "repeat": "interval",
+      "days": [],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    },
+    {
+      "id": "sample10",
+      "name": "فيتامين د",
+      "dose": "كبسولة 50000 وحدة",
+      "kind": "💊",
+      "times": [
+        "12:00"
+      ],
+      "food": "after",
+      "notes": "مرة أسبوعياً",
+      "stock": 8,
+      "repeat": "weekdays",
+      "days": [
+        5
+      ],
+      "every": 2,
+      "start": "2026-12-01",
+      "end": null
+    }
+  ],
+  "log": {
+    "2026-12-08": {
+      "sample01|08:00": "taken",
+      "sample01|14:00": "taken",
+      "sample01|20:00": "taken",
+      "sample02|09:00": "taken",
+      "sample02|21:00": "taken",
+      "sample03|10:30": "taken",
+      "sample03|18:30": "taken",
+      "sample04|08:00": "taken",
+      "sample04|20:00": "taken",
+      "sample05|09:00": "taken",
+      "sample05|21:00": "taken",
+      "sample06|13:00": "taken",
+      "sample06|22:00": "taken",
+      "sample07|07:30": "skipped",
+      "sample07|19:30": "taken",
+      "sample08|07:00": "taken",
+      "sample08|19:00": "taken"
+    },
+    "2026-12-07": {
+      "sample01|14:00": "taken",
+      "sample01|20:00": "taken",
+      "sample02|21:00": "taken",
+      "sample03|10:30": "skipped",
+      "sample03|18:30": "taken",
+      "sample04|08:00": "taken",
+      "sample04|20:00": "taken",
+      "sample05|09:00": "taken",
+      "sample05|21:00": "skipped",
+      "sample06|13:00": "taken",
+      "sample06|22:00": "taken",
+      "sample07|07:30": "taken",
+      "sample07|19:30": "taken",
+      "sample08|07:00": "taken",
+      "sample08|19:00": "taken",
+      "sample09|22:30": "taken"
+    },
+    "2026-12-06": {
+      "sample01|08:00": "taken",
+      "sample01|14:00": "taken",
+      "sample01|20:00": "taken",
+      "sample02|09:00": "taken",
+      "sample02|21:00": "taken",
+      "sample03|10:30": "taken",
+      "sample03|18:30": "taken",
+      "sample04|08:00": "skipped",
+      "sample04|20:00": "taken",
+      "sample05|09:00": "taken",
+      "sample05|21:00": "taken",
+      "sample06|13:00": "taken",
+      "sample07|07:30": "taken",
+      "sample07|19:30": "taken",
+      "sample08|19:00": "taken"
+    },
+    "2026-12-05": {
+      "sample01|08:00": "taken",
+      "sample01|14:00": "taken",
+      "sample01|20:00": "taken",
+      "sample02|09:00": "taken",
+      "sample02|21:00": "taken",
+      "sample03|10:30": "taken",
+      "sample03|18:30": "taken",
+      "sample04|08:00": "taken",
+      "sample05|09:00": "taken",
+      "sample05|21:00": "taken",
+      "sample07|07:30": "taken",
+      "sample07|19:30": "taken",
+      "sample08|07:00": "taken",
+      "sample08|19:00": "skipped"
+    },
+    "2026-12-04": {
+      "sample01|08:00": "taken",
+      "sample01|14:00": "taken",
+      "sample01|20:00": "taken",
+      "sample02|09:00": "taken",
+      "sample02|21:00": "taken",
+      "sample03|18:30": "skipped",
+      "sample04|08:00": "taken",
+      "sample04|20:00": "taken",
+      "sample05|09:00": "taken",
+      "sample05|21:00": "taken",
+      "sample07|07:30": "taken",
+      "sample07|19:30": "taken",
+      "sample08|07:00": "taken",
+      "sample08|19:00": "taken",
+      "sample10|12:00": "taken"
+    },
+    "2026-12-03": {
+      "sample01|08:00": "taken",
+      "sample01|14:00": "taken",
+      "sample01|20:00": "taken",
+      "sample02|21:00": "taken",
+      "sample03|10:30": "taken",
+      "sample03|18:30": "taken",
+      "sample04|20:00": "skipped",
+      "sample06|22:00": "taken",
+      "sample07|07:30": "taken",
+      "sample07|19:30": "taken",
+      "sample09|22:30": "taken"
+    }
+  }
+}
