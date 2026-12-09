@@ -247,8 +247,6 @@ img, svg, video, canvas { max-width: 100%; }
 .g-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .g-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .g-dict { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
-.g-waste { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
-.g-quiz { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin-block: 1rem; }
 
 .split { display: grid; gap: 1.25rem; align-items: start; }
 .split > * { min-width: 0; }
@@ -462,41 +460,11 @@ fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
 .sign-card .w { font-weight: 800; font-size: 1.15rem; }
 .sign-card .h { color: var(--muted); font-size: .88rem; line-height: 1.5; }
 
-/* ---------- دليل الفرز ---------- */
 .count { margin-block: 1rem .6rem; font-weight: 700; }
-.waste-card {
-  --cat: var(--primary);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-inline-start: 8px solid var(--cat);
-  border-radius: 16px;
-  padding: 1.1rem 1.2rem;
-  box-shadow: var(--shadow);
-  display: flex; flex-direction: column; gap: .5rem;
-  animation: enter .35s ease both;
-}
-.waste-card h3 { font-size: 1.15rem; display: flex; gap: .5rem; align-items: center; }
-.waste-card .em { font-size: 1.8rem; }
-.bin {
-  align-self: flex-start;
-  padding: .1rem .8rem; border-radius: 999px;
-  background: var(--surface-2); font-weight: 800; font-size: .92rem;
-  border: 2px solid var(--cat);
-}
-.waste-card dl { margin: 0; display: grid; gap: .35rem; }
-.waste-card dt { font-weight: 800; font-size: .9rem; color: var(--muted); }
-.waste-card dd { margin: 0 0 .25rem; }
 
 .empty { text-align: center; padding: 2rem 1rem; color: var(--muted); }
 .empty-ic { font-size: 3rem; }
 
-.quiz { margin-block-start: 2rem; }
-.quiz-item { font-size: 1.35rem; font-weight: 800; }
-.quiz-fb { min-height: 1.8em; font-weight: 700; }
-.quiz-fb.ok { color: var(--ok); }
-.quiz-fb.no { color: var(--bad); }
-.quiz .btn[data-state="right"] { background: var(--ok); color: var(--ok-ink); }
-.quiz .btn[data-state="wrong"] { background: var(--bad); color: var(--bad-ink); }
 
 /* ---------- مواعيد الدواء ---------- */
 .next-card { margin-block-end: 1.25rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
